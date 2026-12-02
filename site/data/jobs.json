@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-01T14:49:38+09:00",
+ "generated_at": "2026-12-02T11:43:48+09:00",
  "source": "병무청 병역일터 채용공고 (공공데이터포털 오픈API)",
- "count": 50,
+ "count": 49,
  "jobs": [
   {
    "id": "2000001571100",
@@ -931,44 +931,6 @@
    "updated": "2026-11-02",
    "homepage": "https://bluetilelab.com/",
    "url": "https://work.mma.go.kr/caisBYIS/search/cygonggogeomsaekView.do?cygonggo_no=2000001549311",
-   "first_seen": "2026-11-02",
-   "field": [],
-   "keywords": [
-    "AI"
-   ]
-  },
-  {
-   "id": "2000001549310",
-   "title": "(주)블루타일랩 Computer Vision Software Engineer (전문연구요원)",
-   "company": "(주)블루타일랩R&DCenter",
-   "industry": "중소기업부설연구소",
-   "location": "인천광역시 연수구 송도동",
-   "sido": "인천광역시",
-   "service": "현역",
-   "education": "석사",
-   "major": "공학계",
-   "career": "신입/경력",
-   "salary": "4000~5000만원",
-   "salary_min": 4000,
-   "duty": "C++ 기반의 비전 검사 소프트웨어 기능 개발, 대용량 이미지 처리를 위한 성능 개선, AI 연구 조직과의 협업",
-   "welfare": [
-    "국민연금",
-    "고용보험",
-    "산재보험",
-    "건강보험",
-    "연차",
-    "인센티브제도",
-    "향후정직원",
-    "기숙사운영"
-   ],
-   "apply_method": "병역일터 이력서",
-   "headcount": "2명",
-   "deadline": "2026-12-01",
-   "always_open": false,
-   "posted": "2026-11-02",
-   "updated": "2026-11-02",
-   "homepage": "https://bluetilelab.com/",
-   "url": "https://work.mma.go.kr/caisBYIS/search/cygonggogeomsaekView.do?cygonggo_no=2000001549310",
    "first_seen": "2026-11-02",
    "field": [],
    "keywords": [
