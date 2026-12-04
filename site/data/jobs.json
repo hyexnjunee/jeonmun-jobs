@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T13:24:08+09:00",
+ "generated_at": "2026-12-05T07:32:14+09:00",
  "source": "병무청 병역일터 채용공고 (공공데이터포털 오픈API)",
- "count": 54,
+ "count": 53,
  "jobs": [
   {
    "id": "2000001572896",
@@ -936,45 +936,6 @@
    "first_seen": "2026-11-11",
    "field": [],
    "keywords": []
-  },
-  {
-   "id": "2000001555693",
-   "title": "[디지털헬스케어] 생체신호 AI 및 디지털 바이오마커 연구개발",
-   "company": "(주)엑소시스템즈 기업부설연구소",
-   "industry": "벤처기업부설연구소",
-   "location": "경기도 성남시 수정구 시흥동",
-   "sido": "경기도",
-   "service": "현역",
-   "education": "석사",
-   "major": "",
-   "career": "신입/경력",
-   "salary": "3800~4000만원",
-   "salary_min": 3800,
-   "duty": "디지털 헬스케어 기기의 생체신호를 분석해 근골격계 기능 상태를 정량적으로 평가하는 알고리즘을 개발합니다.",
-   "welfare": [
-    "국민연금",
-    "고용보험",
-    "산재보험",
-    "건강보험",
-    "연차",
-    "인센티브제도",
-    "향후정직원",
-    "통근버스운영"
-   ],
-   "apply_method": "병역일터 이력서, 홈페이지",
-   "headcount": "2명",
-   "deadline": "2026-12-04",
-   "always_open": false,
-   "posted": "2026-11-09",
-   "updated": "2026-11-09",
-   "homepage": "https://www.exosystems.io",
-   "url": "https://work.mma.go.kr/caisBYIS/search/cygonggogeomsaekView.do?cygonggo_no=2000001555693",
-   "first_seen": "2026-11-09",
-   "field": [],
-   "keywords": [
-    "AI",
-    "알고리즘"
-   ]
   },
   {
    "id": "2000001554891",
