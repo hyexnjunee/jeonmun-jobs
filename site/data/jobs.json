@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T07:32:14+09:00",
+ "generated_at": "2026-12-06T03:03:57+09:00",
  "source": "병무청 병역일터 채용공고 (공공데이터포털 오픈API)",
- "count": 53,
+ "count": 51,
  "jobs": [
   {
    "id": "2000001572896",
@@ -1510,86 +1510,6 @@
    "first_seen": "2026-10-08",
    "field": [],
    "keywords": []
-  },
-  {
-   "id": "2000001533089",
-   "title": "[AIBIZ]Deep Learning Researcher 채용 (석사 이상/전문연구요원 가능)",
-   "company": "(주)에이아이비즈 인공지능R&D센터",
-   "industry": "벤처기업부설연구소",
-   "location": "서울특별시 동작구 상도동",
-   "sido": "서울특별시",
-   "service": "현역",
-   "education": "석사",
-   "major": "공학계",
-   "career": "신입/경력",
-   "salary": "4000~5000만원",
-   "salary_min": 4000,
-   "duty": "산업용 딥러닝 모델 연구 및 고도화",
-   "welfare": [
-    "국민연금",
-    "고용보험",
-    "산재보험",
-    "건강보험",
-    "연차",
-    "월차",
-    "정기휴가",
-    "인센티브제도",
-    "향후정직원"
-   ],
-   "apply_method": "병역일터 이력서",
-   "headcount": "3명이상",
-   "deadline": "2026-12-05",
-   "always_open": false,
-   "posted": "2026-10-06",
-   "updated": "2026-11-24",
-   "homepage": "https://www.ai-biz.net",
-   "url": "https://work.mma.go.kr/caisBYIS/search/cygonggogeomsaekView.do?cygonggo_no=2000001533089",
-   "first_seen": "2026-10-06",
-   "field": [],
-   "keywords": [
-    "인공지능",
-    "딥러닝"
-   ]
-  },
-  {
-   "id": "2000001532890",
-   "title": "[AIBIZ]Data Scientist 채용 (석사 이상/전문연구요원 가능)",
-   "company": "(주)에이아이비즈 인공지능R&D센터",
-   "industry": "벤처기업부설연구소",
-   "location": "서울특별시 동작구 상도동",
-   "sido": "서울특별시",
-   "service": "현역",
-   "education": "석사",
-   "major": "공학계",
-   "career": "신입/경력",
-   "salary": "4000~5000만원",
-   "salary_min": 4000,
-   "duty": "제조 도메인 기반 데이터 분석과 솔루션 현장 적용 및 개발",
-   "welfare": [
-    "국민연금",
-    "고용보험",
-    "산재보험",
-    "건강보험",
-    "연차",
-    "월차",
-    "정기휴가",
-    "인센티브제도",
-    "향후정직원"
-   ],
-   "apply_method": "병역일터 이력서",
-   "headcount": "3명이상",
-   "deadline": "2026-12-05",
-   "always_open": false,
-   "posted": "2026-10-06",
-   "updated": "2026-11-24",
-   "homepage": "https://www.ai-biz.net",
-   "url": "https://work.mma.go.kr/caisBYIS/search/cygonggogeomsaekView.do?cygonggo_no=2000001532890",
-   "first_seen": "2026-10-06",
-   "field": [],
-   "keywords": [
-    "인공지능",
-    "데이터"
-   ]
   },
   {
    "id": "2000001530489",
