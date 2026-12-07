@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T02:55:51+09:00",
+ "generated_at": "2026-12-07T22:36:45+09:00",
  "source": "병무청 병역일터 채용공고 (공공데이터포털 오픈API)",
  "count": 51,
  "jobs": [
@@ -1465,10 +1465,10 @@
    ],
    "apply_method": "병역일터 이력서, 홈페이지",
    "headcount": "1명",
-   "deadline": "2026-12-12",
+   "deadline": "2026-12-31",
    "always_open": false,
    "posted": "2026-10-12",
-   "updated": "2026-10-28",
+   "updated": "2026-12-07",
    "homepage": "http://dable.io/ko/",
    "url": "https://work.mma.go.kr/caisBYIS/search/cygonggogeomsaekView.do?cygonggo_no=2000001538289",
    "first_seen": "2026-10-12",
