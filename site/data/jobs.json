@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-07T22:36:45+09:00",
+ "generated_at": "2026-12-08T13:26:08+09:00",
  "source": "병무청 병역일터 채용공고 (공공데이터포털 오픈API)",
- "count": 51,
+ "count": 50,
  "jobs": [
   {
    "id": "2000001572896",
@@ -170,45 +170,6 @@
    "first_seen": "2026-12-03",
    "field": [],
    "keywords": []
-  },
-  {
-   "id": "2000001571100",
-   "title": "(주)스마트링크 머신비전 AI 전문연구요원 채용 (석사이상)",
-   "company": "(주)스마트링크 기업부설연구소",
-   "industry": "중소기업부설연구소",
-   "location": "인천광역시 연수구 송도동",
-   "sido": "인천광역시",
-   "service": "현역",
-   "education": "석사",
-   "major": "공학계",
-   "career": "신입/경력",
-   "salary": "4000~5000만원",
-   "salary_min": 4000,
-   "duty": "영상처리기술 연구 전반, 머신비전 시스템 구축 및 연구 진행, OpenCV등 머신비전 기술을 활용한 SW 개발",
-   "welfare": [
-    "국민연금",
-    "고용보험",
-    "산재보험",
-    "건강보험",
-    "연차",
-    "정기휴가",
-    "인센티브제도",
-    "향후정직원",
-    "건강검진"
-   ],
-   "apply_method": "병역일터 이력서",
-   "headcount": "1명",
-   "deadline": "2026-12-07",
-   "always_open": false,
-   "posted": "2026-12-01",
-   "updated": "2026-12-01",
-   "homepage": "https://www.smartlink21.com",
-   "url": "https://work.mma.go.kr/caisBYIS/search/cygonggogeomsaekView.do?cygonggo_no=2000001571100",
-   "first_seen": "2026-12-01",
-   "field": [],
-   "keywords": [
-    "AI"
-   ]
   },
   {
    "id": "2000001571097",
