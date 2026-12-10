@@ -22,15 +22,17 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fetch_jobs import KST, SITE, _ymd, write_json  # noqa: E402
+from fetch_jobs import KST, SITE, _homepage, _ymd, write_json  # noqa: E402
 from fetch_bigco import http_get, norm  # noqa: E402
 
 API = "https://apis.data.go.kr/1051000/recruitment/list"
 OUT = SITE / "data" / "public.json"
 LABS = SITE / "data" / "labs.json"
 MIL_RE = re.compile(r"전문연구요원|병역특례|병역지정|대체복무")
-RESEARCH_RE = re.compile(r"연구|박사|석사|post-?doc|포닥|R&D", re.I)
-SKIP_RE = re.compile(r"인턴|행정|사무|미화|경비|시설|운전|간호|의사|전공의|전임의|임상|약사|조리|원장|감사|이사")
+RESEARCH_RE = re.compile(r"연구|박사후|post-?doc|포닥|R&D|Research", re.I)
+SKIP_RE = re.compile(r"인턴|행정|사무|미화|경비|시설|운전|간호|의사|전공의|전임의|전문의|진료|교수요원|의무직|약무|임상|약사|조리|원장|감사|이사|별정직|기술직|대체근로")
+# "병역특례 근무중인 자 제외", "전문연구요원 … 가능 채용분야 없음" 같은 문구는 모집이 아니다
+NEG_RE = re.compile(r"(전문연구요원|병역특례|대체복무)[^.□ㅇ※]{0,40}(제외|없음|불가|지원할 수 없)")
 
 
 def clean(v) -> str:
@@ -77,17 +79,17 @@ def pick(rows: list[dict], labs: list[dict], today: str) -> list[dict]:
         if deadline and deadline < today:
             continue
         n = norm(inst)
-        lab = next((nm for ln, nm in inst_labs if len(n) >= 4 and (ln == n or ln.startswith(n) or n.startswith(ln) or n in ln)), "")
-        mil = bool(MIL_RE.search(body))
+        lab = next((nm for ln, nm in inst_labs if len(n) >= 4 and (ln == n or ln.startswith(n) or n.startswith(ln))), "")
+        mil = bool(MIL_RE.search(body)) and not NEG_RE.search(body)
         edu = g("acbgCondNmLst", "acbgCondLst")
-        research = bool(RESEARCH_RE.search(title) or re.search(r"석사|박사", edu)) and not SKIP_RE.search(title)
+        research = bool(RESEARCH_RE.search(title)) and re.search(r"석사|박사", edu) and not SKIP_RE.search(title)
         if not (mil or (lab and research)):
             continue
-        m = MIL_RE.search(body)
+        m = MIL_RE.search(body) if mil else None
         snippet = body[max(0, m.start() - 60): m.end() + 100] if m else ""
         out[sn] = {
             "id": sn, "company": inst, "title": title,
-            "url": g("srcUrl") or f"https://job.alio.go.kr/recruitview.do?idx={sn}",
+            "url": _homepage(g("srcUrl")) or f"https://job.alio.go.kr/recruitview.do?idx={sn}",
             "alio_url": f"https://job.alio.go.kr/recruitview.do?idx={sn}",
             "location": g("workRgnNmLst"), "job_type": g("hireTypeNmLst"), "education": edu,
             "experience": g("recrutSeNm"), "duty": g("ncsCdNmLst"),
