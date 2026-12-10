@@ -167,6 +167,70 @@ def is_open(job: dict, today: str) -> bool:
     return job["always_open"] or not job["deadline"] or job["deadline"] >= today
 
 
+# ---------------------------------------------------------------- 상세 페이지 보강
+# API에 없는 항목(배정·편입 인원, 전직자 채용, 비고 본문)은 병역일터 공고 상세 페이지에서 읽는다.
+DETAIL_FIELDS = {
+    "현역배정인원": "active_quota", "현역편입인원": "active_filled",
+    "보충역배정인원": "reserve_quota", "보충역편입인원": "reserve_filled",
+    "전직자 채용가능": "transfer_ok", "출퇴근시간": "work_hours", "자격증": "licenses",
+}
+
+
+def _strip_tags(fragment: str) -> str:
+    text = re.sub(r"<br\s*/?>|</?p[^>]*>|</?div[^>]*>|</?li[^>]*>", "\n", fragment, flags=re.I)
+    text = html.unescape(re.sub(r"<[^>]+>", "", text))
+    lines = [re.sub(r"[ \t\xa0]+", " ", ln).strip() for ln in text.splitlines()]
+    return "\n".join(ln for ln in lines if ln)
+
+
+def parse_detail(page: str) -> dict:
+    out = {}
+    for label, key in DETAIL_FIELDS.items():
+        m = re.search(r"<th[^>]*>\s*" + re.escape(label) + r"\s*</th>\s*<td[^>]*>(.*?)</td>", page, re.S)
+        if m:
+            out[key] = _strip_tags(m.group(1)).replace("\n", " ")
+    m = re.search(r"<table[^>]*summary=[\"']비고 사항[\"'][^>]*>.*?<td[^>]*>(.*?)</td>", page, re.S)
+    if m:
+        note = _strip_tags(m.group(1))
+        if note and "이미 마감된" not in note:
+            out["note"] = note[:3000]
+    return out
+
+
+def enrich_details(jobs: list[dict], cache_path: Path, limit: int = 80) -> None:
+    """공고별 상세 페이지를 읽어 붙인다. 공고가 바뀌지 않았으면 저장해 둔 값을 쓴다. 실패해도 수집은 계속."""
+    cache: dict = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
+    fetched = failed = 0
+    for j in jobs:
+        c = cache.get(j["id"])
+        if c and c.get("_v") == j["updated"] and c.get("_ok"):
+            continue
+        if fetched + failed >= limit or failed >= 5:   # 한 번에 너무 많이 요청하지 않고, 계속 실패하면 멈춘다
+            continue
+        try:
+            req = urllib.request.Request(j["url"], headers={"User-Agent": "jeonmun-jobs/1.0"})
+            with urllib.request.urlopen(req, timeout=30) as res:
+                d = parse_detail(res.read().decode("utf-8", errors="replace"))
+            d["_v"], d["_ok"] = j["updated"], bool(d)
+            cache[j["id"]] = d
+            fetched += 1
+            if not d:
+                failed += 1
+        except Exception as e:
+            failed += 1
+            print(f"  상세 페이지 실패 {j['id']}: {e}")
+        time.sleep(0.4)
+    ids = {j["id"] for j in jobs}
+    cache = {k: v for k, v in cache.items() if k in ids}
+    for j in jobs:
+        for k, v in cache.get(j["id"], {}).items():
+            if not k.startswith("_") and v not in ("", None):
+                j[k] = v
+    write_json(cache_path, dict(sorted(cache.items())))
+    have = sum(1 for j in jobs if "reserve_quota" in j or "note" in j)
+    print(f"상세 정보: 새로 읽음 {fetched}건, 실패 {failed}건, 보강된 공고 {have}/{len(jobs)}건")
+
+
 # ---------------------------------------------------------------- 관심 키워드
 def keyword_matcher(keywords: list[str]):
     pats = []
@@ -179,7 +243,7 @@ def keyword_matcher(keywords: list[str]):
             pats.append(re.compile(re.escape(kw), re.I))
 
     def match(job: dict) -> list[str]:
-        text = " ".join([job["title"], job["duty"], job["company"]])
+        text = " ".join([job["title"], job["duty"], job["company"], job.get("note", "")])
         return [kw for kw, p in zip(keywords, pats) if p.search(text)]
     return match
 
@@ -220,6 +284,7 @@ def write_rss(path: Path, jobs: list[dict], title: str, site_url: str) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--from-xml", nargs="*", help="API 대신 저장된 응답 파일(XML/JSON)을 읽는다 (테스트용)")
+    ap.add_argument("--no-details", action="store_true", help="병역일터 상세 페이지 보강을 건너뛴다")
     ap.add_argument("--notify-file", help="관심 키워드에 맞는 신규 공고가 있으면 이 경로에 마크다운 요약을 쓴다")
     ap.add_argument("--today", help="기준일 YYYY-MM-DD (테스트용, 기본: 오늘 KST)")
     args = ap.parse_args()
@@ -265,6 +330,12 @@ def main() -> int:
         j["first_seen"] = seen[j["id"]]["first"]
     cutoff = (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=180)).strftime("%Y-%m-%d")
     seen = {k: v for k, v in seen.items() if v["last"] >= cutoff}  # 오래전에 사라진 공고 기록은 정리
+
+    if args.from_xml is None and not args.no_details:
+        try:
+            enrich_details(jobs, STATE / "details.json")
+        except Exception as e:
+            print("상세 정보 보강을 건너뜁니다:", e)
 
     match_field = keyword_matcher(config.get("field_keywords", []))
     match = keyword_matcher(config.get("interest_keywords", []))

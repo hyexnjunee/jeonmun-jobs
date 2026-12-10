@@ -317,21 +317,30 @@ def fetch_saramin(key: str, keywords: list[str]) -> list[dict]:
     return list(jobs.values())
 
 
-def match_bigco(jobs: list[dict], labs: list[dict], groups: list[dict]) -> list[dict]:
-    lab_norms = [(norm(l["name"]), l) for l in labs]
+MIL_RE = re.compile(r"전문연구요원|전문연|병역특례|병특|병역지정|대체복무")
+LAB_TAIL = re.compile(r"^(주|유)?(기업)?(부설)?[\w&]*?(연구|센터|랩|lab|r&d|rnd|기술원|본부|부문|$)", re.I)
+
+
+def match_designated(jobs: list[dict], labs: list[dict], groups: list[dict]) -> list[dict]:
+    """사람인 검색 결과 중 (1) 전문연 지정업체(기업 연구소) 공고, (2) 제목에 전문연구요원·병역특례가 들어간 공고만 남긴다."""
+    lab_norms = [(norm(l["name"]), l) for l in labs if "기업" in (l.get("type") or l.get("category") or "기업")]
     out = []
     for j in jobs:
         n = norm(j["company"])
-        lab = next((l for ln, l in lab_norms if len(n) >= 2 and (ln.startswith(n) or n.startswith(ln))), None)
+        lab = None
+        if len(n) >= 3:
+            for ln, l in lab_norms:
+                if ln == n or (ln.startswith(n) and LAB_TAIL.match(ln[len(n):])) or (len(ln) >= 3 and n.startswith(ln)):
+                    lab = l
+                    break
+        mil = bool(MIL_RE.search(j["title"]))
+        if not lab and not mil:
+            continue
         g = group_of(j["company"], groups)
-        # 지정 연구소 목록이 있으면 실제로 편입이 가능한(지정된) 회사 공고만. 목록이 없을 때만 그룹명으로 추정.
-        if labs and not lab:
-            continue
-        if not lab and not g:
-            continue
-        j["unverified"] = not lab
         j["lab"] = lab["name"] if lab else ""
-        j["group"] = (lab or {}).get("group") or (g["name"] if g else "")
+        j["lab_size"] = (lab or {}).get("size", "")
+        j["mil"] = mil                      # 공고 제목에 전문연구요원·병역특례 표시가 있음
+        j["group"] = g["name"] if g else ""
         out.append(j)
     return out
 
@@ -411,7 +420,7 @@ def main() -> int:
             if not key:
                 raise LookupError("사람인 API 키(SARAMIN_KEY)가 등록되지 않아 대기업 공고 검색을 건너뛰었어요.")
             print("사람인 대기업 공고 검색 중...")
-            raw = fetch_saramin(key, bc.get("search_keywords", []))
+            raw = fetch_saramin(key, ["전문연구요원", "병역특례"] + bc.get("search_keywords", []))
         merged: dict[str, dict] = {}
         for j in raw:  # 여러 키워드에서 같은 공고가 나오면 하나로 합친다
             if j["id"] in merged:
@@ -419,12 +428,13 @@ def main() -> int:
             else:
                 merged[j["id"]] = j
         raw = list(merged.values())
-        jobs = match_bigco(raw, result["companies"], groups)
+        all_labs = json.loads(LABS_OUT.read_text(encoding="utf-8"))["labs"] if LABS_OUT.exists() else result["companies"]
+        jobs = match_designated(raw, all_labs, groups)
         jobs = [j for j in jobs if not j["deadline"] or j["deadline"] >= today]
         jobs.sort(key=lambda j: (j["posted"], j["id"]), reverse=True)
         result["jobs"] = jobs
         result["jobs_status"] = "ok"
-        print(f"사람인 검색 {len(raw)}건 중 대기업 공고 {len(jobs)}건")
+        print(f"사람인 검색 {len(raw)}건 중 지정업체·전문연 공고 {len(jobs)}건")
     except LookupError as e:
         result["jobs_status"] = str(e)
         print(e)

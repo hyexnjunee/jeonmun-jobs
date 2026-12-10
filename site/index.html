@@ -184,6 +184,12 @@ details.more dd { margin: 0; }
 .lab .sub { color: var(--ink-3); font-size: 13px; }
 .lab .acts { display: flex; gap: 12px; align-items: center; white-space: nowrap; }
 .pill { font-size: 12px; font-weight: 600; border-radius: 3px; padding: 0 6px; background: var(--teal-soft); color: var(--teal); }
+.outlinks { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.outlinks a { display: block; padding: 10px 14px; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius-m); text-decoration: none; color: var(--ink); font-weight: 600; }
+.outlinks a span { display: block; font-weight: 400; font-size: 13px; color: var(--ink-3); }
+.outlinks a:hover { border-color: var(--ink-2); }
+.note { margin: 6px 0 0; white-space: pre-line; color: var(--ink-2); max-height: 260px; overflow: auto; }
+.quota { font-size: 13px; color: var(--ink-2); }
 .grptag { font-size: 12px; color: var(--ink-2); border: 1px solid var(--rule); border-radius: 3px; padding: 0 6px; }
 
 footer { margin: 40px 0 48px; font-size: 13px; color: var(--ink-3); }
@@ -224,7 +230,7 @@ footer p { margin: 0 0 4px; max-width: 80ch; }
 
 <nav class="wrap tabs" aria-label="보기 전환">
   <a class="tab" id="tab-mma" href="#">병역일터 공고 <small id="tab-mma-n"></small></a>
-  <a class="tab" id="tab-big" href="#bigco">대기업 <small id="tab-big-n"></small></a>
+  <a class="tab" id="tab-big" href="#bigco">병역일터 밖 공고 <small id="tab-big-n"></small></a>
 </nav>
 
 <main>
@@ -292,15 +298,30 @@ footer p { margin: 0 0 4px; max-width: 80ch; }
  </div>
 
  <div id="view-big" class="wrap" hidden>
-  <p class="big-intro">4급 보충역은 대기업 연구소에도 전문연구요원으로 신규편입할 수 있지만, 그 연구소가 <b>병역지정업체</b>여야 해요. 지금 지정된 대기업 연구소는 아래 목록이 전부라서, 목록에 없는 대기업(삼성·LG·SK 본사 연구소 등)은 합격해도 전문연 편입이 안 돼요.</p>
+  <p class="big-intro">병역일터에 올리지 않고 다른 곳에만 내는 전문연구요원 공고를 모았어요. 어디에 올라온 공고든 그 연구소가 <b>병역지정업체</b>여야 편입할 수 있으니, 지원 전에 회사에 확인하세요.</p>
+
+  <section aria-labelledby="pj-title">
+    <div class="sec-head">
+      <h2 id="pj-title">공공기관·정부출연연구기관 공고</h2>
+      <span class="sec-meta" id="pj-meta"></span>
+    </div>
+    <div id="pj-notice"></div>
+    <ul class="list" id="pj-list"></ul>
+  </section>
 
   <section aria-labelledby="bj-title">
     <div class="sec-head">
-      <h2 id="bj-title">사람인에 올라온 대기업 공고</h2>
+      <h2 id="bj-title">사람인에 올라온 지정업체·전문연 공고</h2>
       <span class="sec-meta" id="bj-meta"></span>
     </div>
     <div id="bj-notice"></div>
     <ul class="list" id="bj-list"></ul>
+  </section>
+
+  <section aria-labelledby="ol-title">
+    <div class="sec-head"><h2 id="ol-title">다른 채용 사이트에서 바로 찾기</h2></div>
+    <p class="sec-desc">RND JOB, 잡코리아, 원티드처럼 약관상 공고를 자동으로 가져올 수 없는 곳은 '전문연구요원' 목록이나 검색 화면을 바로 열 수 있게 했어요. 원본 사이트도 함께 두었어요.</p>
+    <ul class="outlinks" id="outlinks"></ul>
   </section>
 
   <section aria-labelledby="bl-title">
@@ -308,7 +329,7 @@ footer p { margin: 0 0 4px; max-width: 80ch; }
       <h2 id="bl-title">전문연구요원 지정 대기업 연구소</h2>
       <span class="sec-meta" id="bl-meta"></span>
     </div>
-    <p class="sec-desc">병무청 지정업체 정보에서 기업구분이 대기업인 전문연구요원 지정 연구소예요. 지정은 매년 바뀌니 6일마다 새로 받아요.</p>
+    <p class="sec-desc">병무청 지정업체 정보에서 기업구분이 대기업인 전문연구요원 지정 연구소예요. 현역 배정이 없어 병역일터에 공고를 거의 내지 않지만, 보충역은 신규편입할 수 있어요. 지정은 매년 바뀌니 6일마다 새로 받아요.</p>
     <div id="bl-notice"></div>
     <label class="search lab-search"><span class="sr-only">연구소 검색</span><input id="lab-q" type="search" placeholder="회사명, 연구소명, 지역으로 찾기" autocomplete="off"></label>
     <div id="bl-groups"></div>
@@ -317,7 +338,7 @@ footer p { margin: 0 0 4px; max-width: 80ch; }
 </main>
 
 <footer class="wrap">
-  <p>데이터 출처: 병무청 병역일터 채용공고·지정업체 정보 (공공데이터포털 오픈API)<span id="saramin-credit">, 대기업 채용정보 제공 <a href="https://www.saramin.co.kr" target="_blank" rel="noopener">사람인</a></span>. 공고 내용은 원문과 다를 수 있으니 지원 전에 원문에서 확인하세요.</p>
+  <p>데이터 출처: 병무청 병역일터 채용공고·지정업체 정보 (공공데이터포털 오픈API)<span id="saramin-credit">, 공공기관 채용정보(잡알리오), 채용정보 제공 <a href="https://www.saramin.co.kr" target="_blank" rel="noopener">사람인</a></span>. 공고 내용은 원문과 다를 수 있으니 지원 전에 원문에서 확인하세요.</p>
   <p id="foot-gen"></p>
 </footer>
 
@@ -388,7 +409,7 @@ footer p { margin: 0 0 4px; max-width: 80ch; }
     return html + esc(text.slice(pos));
   }
   function kwOf(j, ms) {
-    var text = [j.title, j.duty, j.company].join(" ");
+    var text = [j.title, j.duty, j.company, j.note || "", j.snippet || ""].join(" ");
     return (ms || matchers).filter(function (m) { m.re.lastIndex = 0; return m.re.test(text); }).map(function (m) { return m.kw; });
   }
   function shortLoc(j) {
@@ -410,7 +431,7 @@ footer p { margin: 0 0 4px; max-width: 80ch; }
 
   function passes(j, skip) {
     if (f.q) {
-      var hay = [j.title, j.company, j.duty, j.industry, j.location, j.major].join(" ").toLowerCase();
+      var hay = [j.title, j.company, j.duty, j.industry, j.location, j.major, j.note || ""].join(" ").toLowerCase();
       var terms = f.q.toLowerCase().split(/\s+/).filter(Boolean);
       for (var i = 0; i < terms.length; i++) if (hay.indexOf(terms[i]) < 0) return false;
     }
@@ -531,11 +552,13 @@ footer p { margin: 0 0 4px; max-width: 80ch; }
     return '<div class="due' + (d <= 3 ? " urgent" : "") + '"><div class="d">' + (d === 0 ? "오늘" : "D-" + d) + '</div><div class="date">' + md(j.deadline) + " 마감</div></div>";
   }
 
+  function quota(q, f) { return q || f ? "배정 " + (q || "-") + ", 편입 " + (f || "-") : ""; }
   function jobHtml(j) {
     var svcCls = j.service === "보충역" ? "svc bo" : "svc";
     var tags = [j.industry, j.education, j.career, j.major].filter(Boolean).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
     var more = [
       ["접수 방법", j.apply_method], ["모집 인원", j.headcount], ["근무지", j.location],
+      ["보충역", quota(j.reserve_quota, j.reserve_filled)], ["현역", quota(j.active_quota, j.active_filled)], ["전직자 채용", j.transfer_ok], ["근무시간", j.work_hours], ["자격증", j.licenses],
       ["복리후생", (j.welfare || []).join(", ")], ["공고 등록일", j.posted], ["이 사이트에 처음 뜬 날", j.first_seen],
       [fieldLabel() + " 키워드", j._field.join(", ")], ["관심 키워드", j._kw.join(", ")]
     ].filter(function (r) { return r[1]; }).map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("");
@@ -546,10 +569,11 @@ footer p { margin: 0 0 4px; max-width: 80ch; }
       '<h3><a href="' + esc(j.url) + '" target="_blank" rel="noopener">' + hl(j.title) + "</a></h3>" +
       (j.duty ? '<p class="duty">' + hl(j.duty) + "</p>" : "") +
       (tags ? '<div class="tags">' + tags + "</div>" : "") +
-      '<details class="more"><summary>자세히</summary><dl>' + more + "</dl></details></div>" +
+      '<details class="more"><summary>자세히</summary><dl>' + more + "</dl>" + (j.note ? '<p class="note">' + hl(j.note) + "</p>" : "") + "</details></div>" +
       '<div class="side"><span class="' + svcCls + '">' + esc(j.service || "역종 미상") + "</span>" +
       '<span class="pay">' + esc(j.salary || "급여 정보 없음") + "</span>" +
       "<span>" + esc(shortLoc(j)) + "</span>" +
+      (j.reserve_quota ? '<span class="quota">보충역 배정 ' + esc(j.reserve_quota) + "</span>" : "") +
       '<div class="actions"><button class="save" data-save="' + esc(j.id) + '" aria-pressed="' + !!saved[j.id] + '">' + (saved[j.id] ? "저장됨" : "저장") + "</button>" +
       '<a href="' + esc(j.url) + '" target="_blank" rel="noopener">병역일터 원문</a>' +
       (j.homepage ? '<a href="' + esc(j.homepage) + '" target="_blank" rel="noopener">홈페이지</a>' : "") + "</div></div></li>";
@@ -628,54 +652,85 @@ footer p { margin: 0 0 4px; max-width: 80ch; }
   }
 
   // ---------- 대기업 보기
-  var big = null, bigJobs = [];
+  var big = null, pub = null, bigJobs = [];
   var OTHER = "그 밖의 대기업";
   function notice(msg, warn) { return '<div class="notice' + (warn ? " warn" : "") + '">' + esc(msg) + "</div>"; }
   function groupUrl(name) { var g = ((big && big.groups) || []).filter(function (x) { return x.name === name; })[0]; return (g && g.url) || ""; }
   function searchUrl(q) { return "https://www.google.com/search?q=" + encodeURIComponent(q + " 채용"); }
-  function renderBig() {
-    var B = big, ok = !!(B && B.jobs_status === "ok");
-    bigJobs = ((B && B.jobs) || []).filter(function (j) { return !j.deadline || j.deadline >= refDate; });
-    bigJobs.forEach(function (j) {
+  var OUTLINKS = [
+    ["RND JOB 전문연구요원 채용관", "한국산업기술진흥협회 이공계인력중개센터, 전문연 전용 목록", "https://www.rndjob.or.kr/info/sp_rsch.asp"],
+    ["병역일터", "병무청 원본 채용공고", "https://work.mma.go.kr/caisBYIS/search/cygonggogeomsaek.do"],
+    ["사람인", "'전문연구요원' 검색", "https://www.saramin.co.kr/zf_user/search?searchword=" + encodeURIComponent("전문연구요원")],
+    ["잡코리아", "'전문연구요원' 검색", "https://www.jobkorea.co.kr/Search/?stext=" + encodeURIComponent("전문연구요원")],
+    ["원티드", "'전문연구요원' 검색", "https://www.wanted.co.kr/search?query=" + encodeURIComponent("전문연구요원") + "&tab=position"],
+    ["김박사넷 커리어", "석·박사, 전문연구요원 채용", "https://phdkim.net/job/"],
+    ["잡알리오", "공공기관·출연연 채용 원본", "https://job.alio.go.kr/recruit.do"],
+    ["그리팅 채용페이지 검색", "회사별 채용페이지에서 '전문연구요원' 찾기", "https://www.google.com/search?q=" + encodeURIComponent("site:career.greetinghr.com 전문연구요원")]
+  ];
+  var pubJobs = [];
+  function prep(list) {
+    list = (list || []).filter(function (j) { return !j.deadline || j.deadline >= refDate; });
+    list.forEach(function (j) {
       j._field = kwOf(j, fieldMatchers); j._kw = kwOf(j, matchers);
       j._new = !!j.posted && diffDays(refDate, j.posted) < (config.new_days || 3);
     });
-    bigJobs.sort(function (a, b) { return tier(b) - tier(a) || cmp(b.posted, a.posted); });
+    list.sort(function (a, b) { return (b.mil ? 1 : 0) - (a.mil ? 1 : 0) || tier(b) - tier(a) || cmp(b.posted, a.posted); });
+    return list;
+  }
+  function renderBig() {
+    var B = big, ok = !!(B && B.jobs_status === "ok"), P = pub, pok = !!(P && P.status === "ok");
+    bigJobs = prep(B && B.jobs); pubJobs = prep(P && P.jobs);
     $("tab-mma-n").textContent = jobs.length;
-    $("tab-big-n").textContent = ok ? bigJobs.length : "";
+    $("tab-big-n").textContent = (ok || pok) ? (ok ? bigJobs.length : 0) + (pok ? pubJobs.length : 0) : "";
     $("saramin-credit").hidden = !(ok && bigJobs.length);
-    var kws = (config.bigco && config.bigco.search_keywords) || [];
+    $("outlinks").innerHTML = OUTLINKS.map(function (o) {
+      return '<li><a href="' + esc(o[2]) + '" target="_blank" rel="noopener">' + esc(o[0]) + "<span>" + esc(o[1]) + "</span></a></li>";
+    }).join("");
+
+    $("pj-meta").textContent = P && P.generated_at ? "업데이트 " + longDate(P.generated_at) : "";
+    $("pj-list").hidden = !pok;
+    if (!pok) {
+      $("pj-notice").innerHTML = notice((P && P.status) || "공공기관 공고를 아직 받지 못했어요. 다음 자동 업데이트 뒤에 채워져요.");
+    } else {
+      $("pj-notice").innerHTML = '<p class="sec-desc">잡알리오에 올라온 공공기관 공고' + (P.scanned ? " " + P.scanned + "건" : "") + " 가운데, 전문연구요원·병역특례가 언급된 공고와 전문연 지정 연구기관(출연연 등)의 연구직 공고예요.</p>";
+      $("pj-list").innerHTML = pubJobs.length ? pubJobs.map(function (j) { return bigJobHtml(j, "pub"); }).join("")
+        : '<li class="empty-state"><p>지금은 해당하는 공공기관 공고가 없어요. 3시간마다 다시 찾아요.</p></li>';
+    }
+
+    var kws = ["전문연구요원", "병역특례"].concat((config.bigco && config.bigco.search_keywords) || []);
     $("bj-meta").textContent = B && B.generated_at ? "업데이트 " + longDate(B.generated_at) : "";
     $("bj-list").hidden = !ok;
     if (!B) {
-      $("bj-notice").innerHTML = notice("대기업 정보가 아직 없어요. 다음 자동 업데이트 뒤에 채워져요.");
-      $("bj-list").innerHTML = "";
+      $("bj-notice").innerHTML = notice("사람인 공고를 아직 받지 못했어요. 다음 자동 업데이트 뒤에 채워져요.");
     } else if (!ok) {
-      $("bj-notice").innerHTML = notice(B.jobs_status + " 사람인 API 키를 발급받아 저장소 Secret에 SARAMIN_KEY로 등록하면, '" + kws.join(", ") + "' 키워드로 대기업 공고를 찾아 여기에 보여줘요.");
-      $("bj-list").innerHTML = "";
+      $("bj-notice").innerHTML = notice(B.jobs_status + " 사람인 API 키를 저장소 Secret에 SARAMIN_KEY로 등록하면, '" + kws.join(", ") + "' 키워드로 찾은 공고 중 전문연 지정업체 공고와 전문연구요원 모집 공고를 여기에 보여줘요.");
     } else {
-      $("bj-notice").innerHTML = '<p class="sec-desc">사람인에서 ' + esc(kws.join(", ")) + " 키워드로 찾은 공고 중 아래 지정 대기업 연구소가 있는 회사 공고만 골랐어요. 지원 부서가 그 연구소인지, 전문연 편입이 되는지 회사에 꼭 확인하세요.</p>";
-      $("bj-list").innerHTML = bigJobs.length ? bigJobs.map(bigJobHtml).join("")
-        : '<li class="empty-state"><p>지금은 키워드에 맞는 대기업 공고가 없어요. 3시간마다 다시 찾아요.</p></li>';
+      $("bj-notice").innerHTML = '<p class="sec-desc">사람인에서 ' + esc(kws.join(", ")) + " 키워드로 찾은 공고 중, 전문연 지정업체가 낸 공고와 제목에 전문연구요원·병역특례가 들어간 공고만 골랐어요.</p>";
+      $("bj-list").innerHTML = bigJobs.length ? bigJobs.map(function (j) { return bigJobHtml(j, "saramin"); }).join("")
+        : '<li class="empty-state"><p>지금은 해당하는 공고가 없어요. 3시간마다 다시 찾아요.</p></li>';
     }
     renderLabs();
   }
-  function bigJobHtml(j) {
+  function bigJobHtml(j, src) {
     var tags = [j.experience, j.education, j.job_type].filter(Boolean).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
     var gurl = groupUrl(j.group);
     var due = j.deadline ? dueHtml({ deadline: j.deadline })
       : '<div class="due open"><div class="d">' + (/상시/.test(j.close_type || "") ? "상시" : "채용시") + "</div></div>";
     return '<li class="job' + (j._field.length ? " field" : "") + '">' + due +
       '<div class="main"><div class="co"><span>' + hl(j.company) + "</span>" +
-      (j.group ? '<span class="grptag">' + esc(j.group) + "</span>" : "") +
+      (j.mil ? '<span class="pill">전문연 모집 표시</span>' : "") +
+      (j.lab ? '<span class="pill">' + (src === "pub" ? "지정 연구기관" : "지정업체") + "</span>" : "") +
+      (j.lab_size ? '<span class="grptag">' + esc(j.lab_size) + "</span>" : "") +
       (j._field.length ? '<span class="fieldtag">' + esc(fieldLabel()) + "</span>" : "") +
       (j._new ? '<span class="new">새 공고</span>' : "") + "</div>" +
       '<h3><a href="' + esc(j.url) + '" target="_blank" rel="noopener">' + hl(j.title) + "</a></h3>" +
-      (j.duty ? '<p class="duty">' + hl(j.duty) + "</p>" : "") +
+      (j.snippet ? '<p class="duty">…' + hl(j.snippet) + "…</p>" : j.duty ? '<p class="duty">' + hl(j.duty) + "</p>" : "") +
       (tags ? '<div class="tags">' + tags + "</div>" : "") +
-      (j.lab ? '<p class="sec-meta">지정 연구소: ' + esc(j.lab) + "</p>" : "") + "</div>" +
-      '<div class="side"><span class="pay">' + esc(j.salary || "급여 정보 없음") + "</span><span>" + esc(j.location || "") + "</span>" +
-      '<div class="actions"><a href="' + esc(j.url) + '" target="_blank" rel="noopener">사람인에서 보기</a>' +
+      (j.lab && src !== "pub" ? '<p class="sec-meta">지정 연구소: ' + esc(j.lab) + "</p>" : "") +
+      (!j.mil ? '<p class="sec-meta">전문연 모집이라고 적힌 공고는 아니에요. 편입 가능 여부를 ' + (src === "pub" ? "기관" : "회사") + "에 확인하세요.</p>" : "") + "</div>" +
+      '<div class="side">' + (src === "pub" ? "" : '<span class="pay">' + esc(j.salary || "급여 정보 없음") + "</span>") + "<span>" + esc(j.location || "") + "</span>" +
+      '<div class="actions"><a href="' + esc(j.url) + '" target="_blank" rel="noopener">' + (src === "pub" ? "공고 원문" : "사람인에서 보기") + "</a>" +
+      (src === "pub" && j.alio_url && j.alio_url !== j.url ? '<a href="' + esc(j.alio_url) + '" target="_blank" rel="noopener">잡알리오</a>' : "") +
       (gurl ? '<a href="' + esc(gurl) + '" target="_blank" rel="noopener">' + esc(j.group) + " 채용 사이트</a>" : "") + "</div></div></li>";
   }
   function renderLabs() {
@@ -722,7 +777,8 @@ footer p { margin: 0 0 4px; max-width: 80ch; }
   function tier(j) { return j._field.length ? 2 : j._kw.length ? 1 : 0; }
 
   // ---------- 시작
-  function start(cfg, d, b) {
+  function start(cfg, d, b, pb) {
+    pub = pb || null;
     config = cfg || {}; data = d || { jobs: [] }; big = b || null;
     document.title = config.site_title || document.title;
     $("site-title").textContent = config.site_title || "전문연구요원 채용공고 모아보기";
@@ -749,13 +805,14 @@ footer p { margin: 0 0 4px; max-width: 80ch; }
     $("list").innerHTML = '<li class="empty-state"><p>공고 목록을 표시할 수 없어요.</p></li>';
   }
 
-  if (window.__EMBEDDED__) { start(window.__EMBEDDED__.config, window.__EMBEDDED__.data, window.__EMBEDDED__.bigco); return; }
+  if (window.__EMBEDDED__) { start(window.__EMBEDDED__.config, window.__EMBEDDED__.data, window.__EMBEDDED__.bigco, window.__EMBEDDED__.pub); return; }
   var bust = "?t=" + Date.now();
   Promise.all([
     fetch("config.json" + bust).then(function (r) { if (!r.ok) throw new Error("config.json " + r.status); return r.json(); }),
     fetch("data/jobs.json" + bust).then(function (r) { if (!r.ok) throw new Error("data/jobs.json " + r.status); return r.json(); }),
-    fetch("data/bigco.json" + bust).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
-  ]).then(function (res) { start(res[0], res[1], res[2]); })
+    fetch("data/bigco.json" + bust).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+    fetch("data/public.json" + bust).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  ]).then(function (res) { start(res[0], res[1], res[2], res[3]); })
     .catch(function (e) {
       fail(/jobs\.json 404/.test(e.message)
         ? "아직 수집한 공고가 없어요. 저장소 Settings → Secrets and variables → Actions에 DATA_GO_KR_KEY(공공데이터포털 인증키)를 등록한 뒤, Actions 탭에서 '공고 업데이트'를 실행하세요."
