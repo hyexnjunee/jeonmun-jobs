@@ -242,9 +242,12 @@ def keyword_matcher(keywords: list[str]):
         else:
             pats.append(re.compile(re.escape(kw), re.I))
 
-    def match(job: dict) -> list[str]:
-        text = " ".join([job["title"], job["duty"], job["company"], job.get("note", "")])
-        return [kw for kw, p in zip(keywords, pats) if p.search(text)]
+    def match(job: dict, strict: bool = False) -> list[str]:
+        core = " ".join([job["title"], job["duty"], job["company"]])
+        hit = [kw for kw, p in zip(keywords, pats) if p.search(core)]
+        full = [kw for kw, p in zip(keywords, pats) if p.search(core + " " + job.get("note", ""))]
+        # strict: 비고 본문에만 한 단어 스친 경우(예: '공정 최적화')는 내 분야로 보지 않는다
+        return full if (hit or not strict or len(full) >= 2) else []
     return match
 
 
@@ -340,7 +343,7 @@ def main() -> int:
     match_field = keyword_matcher(config.get("field_keywords", []))
     match = keyword_matcher(config.get("interest_keywords", []))
     for j in jobs:
-        j["field"] = match_field(j)      # 내 분야 키워드 (예: 최적화, 산업공학)
+        j["field"] = match_field(j, strict=True)      # 내 분야 키워드 (예: 최적화, 산업공학)
         j["keywords"] = match(j)         # 일반 관심 키워드 (예: AI)
         for k in [k for k in j if k.startswith("_")]:
             del j[k]

@@ -408,10 +408,15 @@ footer p { margin: 0 0 4px; max-width: 80ch; }
     rs.forEach(function (r) { html += esc(text.slice(pos, r[0])) + (r[2] ? '<mark class="f">' : "<mark>") + esc(text.slice(r[0], r[1])) + "</mark>"; pos = r[1]; });
     return html + esc(text.slice(pos));
   }
-  function kwOf(j, ms) {
-    var text = [j.title, j.duty, j.company, j.note || "", j.snippet || ""].join(" ");
-    return (ms || matchers).filter(function (m) { m.re.lastIndex = 0; return m.re.test(text); }).map(function (m) { return m.kw; });
+  function kwOf(j, ms, strict) {
+    ms = ms || matchers;
+    var core = [j.title, j.duty, j.company].join(" "), full = core + " " + (j.note || "") + " " + (j.snippet || "");
+    function hits(t) { return ms.filter(function (m) { m.re.lastIndex = 0; return m.re.test(t); }).map(function (m) { return m.kw; }); }
+    var h = hits(core), f = hits(full);
+    // strict: 비고 본문에만 한 단어 스친 경우는 내 분야로 보지 않는다
+    return (h.length || !strict || f.length >= 2) ? f : [];
   }
+
   function shortLoc(j) {
     var parts = (j.location || j.sido || "").split(/\s+/).filter(Boolean);
     if (!parts.length) return "";
@@ -552,13 +557,13 @@ footer p { margin: 0 0 4px; max-width: 80ch; }
     return '<div class="due' + (d <= 3 ? " urgent" : "") + '"><div class="d">' + (d === 0 ? "오늘" : "D-" + d) + '</div><div class="date">' + md(j.deadline) + " 마감</div></div>";
   }
 
-  function quota(q, f) { return q || f ? "배정 " + (q || "-") + ", 편입 " + (f || "-") : ""; }
+  function quota(q, f) { if (!q && !f) return ""; var n = parseInt(q, 10); return "배정 " + (n >= 999 ? "제한 없음" : (q || "-")) + ", 편입 " + (f || "-"); }
   function jobHtml(j) {
     var svcCls = j.service === "보충역" ? "svc bo" : "svc";
     var tags = [j.industry, j.education, j.career, j.major].filter(Boolean).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
     var more = [
       ["접수 방법", j.apply_method], ["모집 인원", j.headcount], ["근무지", j.location],
-      ["보충역", quota(j.reserve_quota, j.reserve_filled)], ["현역", quota(j.active_quota, j.active_filled)], ["전직자 채용", j.transfer_ok], ["근무시간", j.work_hours], ["자격증", j.licenses],
+      ["보충역", quota(j.reserve_quota, j.reserve_filled)], ["현역(총괄배정 포함)", quota(j.active_quota, j.active_filled)], ["전직자 채용", j.transfer_ok], ["근무시간", j.work_hours], ["자격증", j.licenses],
       ["복리후생", (j.welfare || []).join(", ")], ["공고 등록일", j.posted], ["이 사이트에 처음 뜬 날", j.first_seen],
       [fieldLabel() + " 키워드", j._field.join(", ")], ["관심 키워드", j._kw.join(", ")]
     ].filter(function (r) { return r[1]; }).map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("");
@@ -573,7 +578,6 @@ footer p { margin: 0 0 4px; max-width: 80ch; }
       '<div class="side"><span class="' + svcCls + '">' + esc(j.service || "역종 미상") + "</span>" +
       '<span class="pay">' + esc(j.salary || "급여 정보 없음") + "</span>" +
       "<span>" + esc(shortLoc(j)) + "</span>" +
-      (j.reserve_quota ? '<span class="quota">보충역 배정 ' + esc(j.reserve_quota) + "</span>" : "") +
       '<div class="actions"><button class="save" data-save="' + esc(j.id) + '" aria-pressed="' + !!saved[j.id] + '">' + (saved[j.id] ? "저장됨" : "저장") + "</button>" +
       '<a href="' + esc(j.url) + '" target="_blank" rel="noopener">병역일터 원문</a>' +
       (j.homepage ? '<a href="' + esc(j.homepage) + '" target="_blank" rel="noopener">홈페이지</a>' : "") + "</div></div></li>";
@@ -647,7 +651,7 @@ footer p { margin: 0 0 4px; max-width: 80ch; }
     matchers = buildMatchers(kws);
     $("field-input").value = fk.join(", ");
     $("kw-input").value = kws.join(", ");
-    jobs.forEach(function (j) { j._field = kwOf(j, fieldMatchers); j._kw = kwOf(j, matchers); });
+    jobs.forEach(function (j) { j._field = kwOf(j, fieldMatchers, true); j._kw = kwOf(j, matchers); });
     renderFacts(); refresh(); renderBig();
   }
 
@@ -671,7 +675,7 @@ footer p { margin: 0 0 4px; max-width: 80ch; }
   function prep(list) {
     list = (list || []).filter(function (j) { return !j.deadline || j.deadline >= refDate; });
     list.forEach(function (j) {
-      j._field = kwOf(j, fieldMatchers); j._kw = kwOf(j, matchers);
+      j._field = kwOf(j, fieldMatchers, true); j._kw = kwOf(j, matchers);
       j._new = !!j.posted && diffDays(refDate, j.posted) < (config.new_days || 3);
     });
     list.sort(function (a, b) { return (b.mil ? 1 : 0) - (a.mil ? 1 : 0) || tier(b) - tier(a) || cmp(b.posted, a.posted); });
