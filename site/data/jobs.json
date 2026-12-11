@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-11T14:55:15+09:00",
+ "generated_at": "2026-12-12T08:37:47+09:00",
  "source": "병무청 병역일터 채용공고 (공공데이터포털 오픈API)",
- "count": 52,
+ "count": 51,
  "jobs": [
   {
    "id": "2000001575290",
@@ -554,47 +554,6 @@
     "AI",
     "데이터"
    ]
-  },
-  {
-   "id": "2000001569119",
-   "title": "[채용공고] 2026 뇌과학이미징연구단 병역특례 전문연구요원 채용",
-   "company": "성균관대학교 뇌과학이미징연구단",
-   "industry": "자연계대학부설연구기관",
-   "location": "경기도 수원시 장안구 천천동",
-   "sido": "경기도",
-   "service": "보충역",
-   "education": "석사",
-   "major": "",
-   "career": "신입/경력",
-   "salary": "3200~3400만원",
-   "salary_min": 3200,
-   "duty": "관련분야:  Functional MRI - Electrophysiology in animals - Big brain data analysis",
-   "welfare": [
-    "국민연금",
-    "고용보험",
-    "산재보험",
-    "건강보험",
-    "연차",
-    "통근버스운영"
-   ],
-   "apply_method": "병역일터 이력서",
-   "headcount": "1명",
-   "deadline": "2026-12-11",
-   "always_open": false,
-   "posted": "2026-11-24",
-   "updated": "2026-11-28",
-   "homepage": "https://www.ibs.re.kr/cnir/",
-   "url": "https://work.mma.go.kr/caisBYIS/search/cygonggogeomsaekView.do?cygonggo_no=2000001569119",
-   "first_seen": "2026-11-24",
-   "active_quota": "0명",
-   "active_filled": "0명",
-   "reserve_quota": "9999명",
-   "reserve_filled": "0명",
-   "transfer_ok": "예",
-   "work_hours": "09:00 ~ 18:00",
-   "note": "IBS 뇌과학이미징연구단(CNIR, 성균관대학교 자연과학캠퍼스)에서는 연구업무를 함께 수행할 병역특례 전문연구요원을 다음과 같이 모집합니다.\n뇌과학이미징연구단은 기초과학연구원(IBS)의 지원을 받아 시스템뇌과학 및 뉴로이미징 분야의 새로운 연구영역을 개척하고, MRI를 활용한 뇌기능 기전 연구 등 다양한 융합연구과제를 수행하고 있습니다.\n관련 분야에 관심 있는 분들의 많은 지원 바랍니다.\n1. 지원 자격 및 급여\n- 지원 자격: 박사후연구원 또는 석사학위소지자 (박사과정 수료자 가능/ 석박 통합 과정생은 수료 이상 가능)\n- 급여: 채용 후 논의 (뇌과학이미징연구단 급여 규정에 따름)\n2. 관련분야\n- Functional MRI\n- Electrophysiology in animals\n- Big brain data analysis\n3. 채용인원 : 1명\n4. 전형방법\n- 서류전형(합격자에게 개별 연락) 후 면접\n5. 제출기한 : 2026. 12. 11.(금)까지\n6. 제출서류\n- 이력서 1부. (사진 첨부, 연구실적 목록 포함)\n- 박사후 연구원 지원시 연구계획서 1부. (자유양식)\n- 추천인 리스트 (3인 이상, 이메일주소, 연락처 필수)\n7. 제출방법: 병역일터 이력서\n8. 문의처\n뇌과학이미징연구단 행정지원팀 김동연, 031-299-4352",
-   "field": [],
-   "keywords": []
   },
   {
    "id": "2000001567898",

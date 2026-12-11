@@ -1,24 +1,7 @@
 {
- "generated_at": "2026-12-11T14:55:30+09:00",
+ "generated_at": "2026-12-12T08:37:56+09:00",
  "status": "ok",
  "jobs": [
-  {
-   "id": "306910",
-   "company": "기초과학연구원",
-   "title": "2026-8회 광과학연구클러스터(양자변환 연구단) 연구직 채용 공고",
-   "url": "https://ibs.re.kr/prog/recruit/kor/sub04_01/list.do",
-   "alio_url": "https://job.alio.go.kr/recruitview.do?idx=306910",
-   "location": "전남광주",
-   "job_type": "비정규직",
-   "education": "대졸(4년),석사,박사",
-   "experience": "신입+경력",
-   "duty": "연구",
-   "posted": "2026-11-25",
-   "deadline": "2026-12-11",
-   "mil": true,
-   "lab": "기초과학연구원",
-   "snippet": "따른 비위면직자에 해당하지 않는 자 ㅇ 해외여행에 결격사유가 없는 자로 남자의 경우 병역필 또는 면제자 - 전문연구요원 지원 가능 공고인 경우, 전직자에 한해 지원 가능 ㅇ 응시서류접수 마감일 기준 지원자격 충족자 (공통) 취업지원 대상자, 장애인, 여성과학기술인 [전형절차] ㅇ 1단계 (서류전형"
-  },
   {
    "id": "307180",
    "company": "기초과학연구원",
@@ -275,5 +258,5 @@
    "snippet": ""
   }
  ],
- "scanned": 558
+ "scanned": 501
 }
