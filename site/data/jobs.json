@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T22:13:39+09:00",
+ "generated_at": "2026-12-18T04:45:42+09:00",
  "source": "병무청 병역일터 채용공고 (공공데이터포털 오픈API)",
- "count": 56,
+ "count": 55,
  "jobs": [
   {
    "id": "2000001578291",
@@ -656,48 +656,6 @@
    "keywords": [
     "인공지능",
     "데이터"
-   ]
-  },
-  {
-   "id": "2000001570905",
-   "title": "AI 교육플랫폼 개발자",
-   "company": "(주)인공지능연구원 기업부설연구소",
-   "industry": "중소기업부설연구소",
-   "location": "경기도 성남시 분당구 정자동",
-   "sido": "경기도",
-   "service": "현역",
-   "education": "석사",
-   "major": "",
-   "career": "신입/경력",
-   "salary": "3400~3600만원",
-   "salary_min": 3400,
-   "duty": "AI 응용 개발, 온라인 교육 플랫폼 LMS 개선, 각종 업무 자동화 개발",
-   "welfare": [
-    "국민연금",
-    "고용보험",
-    "산재보험",
-    "건강보험"
-   ],
-   "apply_method": "병역일터 이력서",
-   "headcount": "3명이상",
-   "deadline": "2026-12-17",
-   "always_open": false,
-   "posted": "2026-12-01",
-   "updated": "2026-12-01",
-   "homepage": "http://airi.kr",
-   "url": "https://work.mma.go.kr/caisBYIS/search/cygonggogeomsaekView.do?cygonggo_no=2000001570905",
-   "first_seen": "2026-12-01",
-   "active_quota": "241명",
-   "active_filled": "0명",
-   "reserve_quota": "9999명",
-   "reserve_filled": "0명",
-   "transfer_ok": "예",
-   "work_hours": "09:00 ~ 18:00",
-   "note": "업무\n 담당 업무 (한줄 기재) : AI 응용 개발, 온라인 교육 플랫폼 LMS 개선, 각종 업무 자동화 개발\n 주요 업무 (상세 기재) :\n 온라인 교육 플랫폼 LMS 기능 개발 및 개선\n 다양한 업무 상황에 대한 자동화 개발 (본인 업무, 타인 업무, 고객사 업무 등)\n AI를 활용한 응용 기능 개발\n AI 교육 커리큘럼 기획 및 교재 등 제작\n업무상 필요 요건\n AI 응용 개발에 대한 이해\n 교육플랫폼에 대한 이해\n 다양한 업무에 대한 빠른 적응력\n 진취적이고 적극적인 성격\n 대인 업무에 대한 거부감이 없는 분",
-   "field": [],
-   "keywords": [
-    "AI",
-    "인공지능"
    ]
   },
   {
