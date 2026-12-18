@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T09:39:32+09:00",
+ "generated_at": "2026-12-18T18:42:48+09:00",
  "status": "ok",
  "jobs": [
   {
@@ -309,6 +309,23 @@
    "snippet": ""
   },
   {
+   "id": "308202",
+   "company": "충남대학교병원",
+   "title": "[세종] 세종충남대학교병원 전문계약직 연구교수(B) 모집공고",
+   "url": "https://cnuhinsa.recruiter.co.kr/career/jobs/137883",
+   "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308202",
+   "location": "세종",
+   "job_type": "비정규직",
+   "education": "박사",
+   "experience": "신입",
+   "duty": "보건.의료",
+   "posted": "2026-12-18",
+   "deadline": "2027-01-04",
+   "mil": false,
+   "lab": "충남대학교병원의생명연구원",
+   "snippet": ""
+  },
+  {
    "id": "295717",
    "company": "충남대학교병원",
    "title": "[대전] 충남대학교병원 2026년 전문계약직(의료기기연구개발) 공개채용 공고(상시)",
@@ -360,5 +377,5 @@
    "snippet": ""
   }
  ],
- "scanned": 434
+ "scanned": 461
 }
