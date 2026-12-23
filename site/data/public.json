@@ -1,58 +1,7 @@
 {
- "generated_at": "2026-12-23T19:12:32+09:00",
+ "generated_at": "2026-12-24T04:02:54+09:00",
  "status": "ok",
  "jobs": [
-  {
-   "id": "307832",
-   "company": "기초과학연구원",
-   "title": "2026-13회 의생명 및 화학 연구클러스터(첨단 반응동역학 연구단) 박사후연구원 채용 공고",
-   "url": "https://ibs.re.kr/prog/recruit/kor/sub04_01/list.do",
-   "alio_url": "https://job.alio.go.kr/recruitview.do?idx=307832",
-   "location": "대전",
-   "job_type": "비정규직",
-   "education": "박사",
-   "experience": "신입+경력",
-   "duty": "연구",
-   "posted": "2026-12-08",
-   "deadline": "2026-12-23",
-   "mil": true,
-   "lab": "기초과학연구원",
-   "snippet": "따른 비위면직자에 해당하지 않는 자 ㅇ 해외여행에 결격사유가 없는 자로 남자의 경우 병역필 또는 면제자 - 전문연구요원 지원 가능 공고인 경우, 전직자에 한해 지원 가능 ㅇ 응시서류접수 마감일 기준 지원자격 충족자 (공통) 취업지원 대상자, 장애인, 여성과학기술인 [전형절차] ㅇ 1단계 (서류전형"
-  },
-  {
-   "id": "307830",
-   "company": "기초과학연구원",
-   "title": "2026-12회 의생명 및 화학 연구클러스터(분자활성 촉매반응 연구단) 박사후연구원 채용 공고",
-   "url": "https://ibs.re.kr/prog/recruit/kor/sub04_01/list.do",
-   "alio_url": "https://job.alio.go.kr/recruitview.do?idx=307830",
-   "location": "대전",
-   "job_type": "비정규직",
-   "education": "박사",
-   "experience": "신입+경력",
-   "duty": "연구",
-   "posted": "2026-12-08",
-   "deadline": "2026-12-23",
-   "mil": true,
-   "lab": "기초과학연구원",
-   "snippet": "따른 비위면직자에 해당하지 않는 자 ㅇ 해외여행에 결격사유가 없는 자로 남자의 경우 병역필 또는 면제자 - 전문연구요원 지원 가능 공고인 경우, 전직자에 한해 지원 가능 ㅇ 응시서류접수 마감일 기준 지원자격 충족자 (공통) 취업지원 대상자, 장애인, 여성과학기술인 [전형절차] ㅇ 1단계 (서류전형"
-  },
-  {
-   "id": "307800",
-   "company": "기초과학연구원",
-   "title": "제2026-7회 기초과학연구원 반데르발스 양자 물질 연구단 연구직 채용 공고",
-   "url": "https://ibs.re.kr/prog/recruit/kor/sub04_01/list.do",
-   "alio_url": "https://job.alio.go.kr/recruitview.do?idx=307800",
-   "location": "경북",
-   "job_type": "비정규직",
-   "education": "박사",
-   "experience": "신입+경력",
-   "duty": "연구",
-   "posted": "2026-12-08",
-   "deadline": "2026-12-23",
-   "mil": true,
-   "lab": "기초과학연구원",
-   "snippet": "따른 비위면직자에 해당하지 않는 자 ㅇ 해외여행에 결격사유가 없는 자로 남자의 경우 병역필 또는 면제자 - 전문연구요원 지원 가능 공고인 경우, 전직자에 한해 지원 가능 ㅇ 응시서류접수 마감일 기준 지원자격 충족자 (공통) 취업지원 대상자, 장애인, 여성과학기술인 [전형절차] ㅇ 1단계 (서류전형"
-  },
   {
    "id": "307952",
    "company": "기초과학연구원",
@@ -445,5 +394,5 @@
    "snippet": ""
   }
  ],
- "scanned": 496
+ "scanned": 475
 }
