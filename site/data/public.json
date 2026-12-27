@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T02:42:10+09:00",
+ "generated_at": "2026-12-28T04:50:16+09:00",
  "status": "ok",
  "jobs": [
   {
@@ -224,23 +224,6 @@
    "snippet": "따른 비위면직자에 해당하지 않는 자 ㅇ 해외여행에 결격사유가 없는 자로 남자의 경우 병역필 또는 면제자 - 전문연구요원 지원 가능 공고인 경우, 전직자에 한해 지원 가능 ㅇ 응시서류접수 마감일 기준 지원자격 충족자 (공통) 취업지원 대상자, 장애인, 여성과학기술인 [전형절차] ㅇ 1단계 (서류전형"
   },
   {
-   "id": "306890",
-   "company": "기초과학연구원",
-   "title": "2026-4 Recruitment Announcement for Senior Researcher Positions at the CTPU-CGA",
-   "url": "https://ibs.re.kr/prog/recruit/eng/sub04_01/list.do",
-   "alio_url": "https://job.alio.go.kr/recruitview.do?idx=306890",
-   "location": "대전",
-   "job_type": "비정규직",
-   "education": "학력무관,박사",
-   "experience": "신입+경력",
-   "duty": "연구",
-   "posted": "2026-11-16",
-   "deadline": "2026-12-27",
-   "mil": false,
-   "lab": "기초과학연구원",
-   "snippet": ""
-  },
-  {
    "id": "308084",
    "company": "국립암센터",
    "title": "국립암센터 사업본부 정규직 연구직 채용공고",
@@ -377,5 +360,5 @@
    "snippet": ""
   }
  ],
- "scanned": 464
+ "scanned": 469
 }
