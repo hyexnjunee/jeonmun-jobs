@@ -1,8 +1,50 @@
 {
- "generated_at": "2026-12-28T20:39:21+09:00",
+ "generated_at": "2026-12-29T07:32:48+09:00",
  "source": "병무청 병역일터 채용공고 (공공데이터포털 오픈API)",
- "count": 47,
+ "count": 48,
  "jobs": [
+  {
+   "id": "2000001582089",
+   "title": "AI Research engineer 전문연구요원(신규/전직)",
+   "company": "(주)이너버즈 기업부설연구소",
+   "industry": "벤처기업부설연구소",
+   "location": "서울특별시 강남구 도곡동",
+   "sido": "서울특별시",
+   "service": "현역",
+   "education": "석사",
+   "major": "공학계",
+   "career": "신입/경력",
+   "salary": "5000~6000만원",
+   "salary_min": 5000,
+   "duty": "모델 경량화 및 인퍼런스 가속화/ 대규모 데이터셋 수집, 정제, 평가",
+   "welfare": [
+    "국민연금",
+    "고용보험",
+    "산재보험",
+    "건강보험",
+    "연차"
+   ],
+   "apply_method": "병역일터 이력서",
+   "headcount": "1명",
+   "deadline": "2027-02-26",
+   "always_open": false,
+   "posted": "2026-12-28",
+   "updated": "2026-12-28",
+   "homepage": "",
+   "url": "https://work.mma.go.kr/caisBYIS/search/cygonggogeomsaekView.do?cygonggo_no=2000001582089",
+   "first_seen": "2026-12-29",
+   "active_quota": "583명",
+   "active_filled": "0명",
+   "reserve_quota": "9999명",
+   "reserve_filled": "0명",
+   "transfer_ok": "아니오",
+   "work_hours": "09:00 ~ 18:00",
+   "field": [],
+   "keywords": [
+    "AI",
+    "데이터"
+   ]
+  },
   {
    "id": "2000001580302",
    "title": "[클레온] 디지털 휴먼 플랫폼 개발자 채용 (전문연구요원)",
