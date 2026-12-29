@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T16:14:41+09:00",
+ "generated_at": "2026-12-30T02:19:05+09:00",
  "source": "병무청 병역일터 채용공고 (공공데이터포털 오픈API)",
  "count": 49,
  "jobs": [
@@ -57,7 +57,7 @@
    "career": "신입/경력",
    "salary": "5000~6000만원",
    "salary_min": 5000,
-   "duty": "모델 경량화 및 인퍼런스 가속화/ 대규모 데이터셋 수집, 정제, 평가",
+   "duty": "콘텐츠 제작 효율화 독자 모델 연구·개발, 영상 일관성·제어 기술 연구, 학습 데이터 구축·적용",
    "welfare": [
     "국민연금",
     "고용보험",
@@ -70,7 +70,7 @@
    "deadline": "2027-02-26",
    "always_open": false,
    "posted": "2026-12-28",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "homepage": "",
    "url": "https://work.mma.go.kr/caisBYIS/search/cygonggogeomsaekView.do?cygonggo_no=2000001582089",
    "first_seen": "2026-12-29",
@@ -78,11 +78,13 @@
    "active_filled": "0명",
    "reserve_quota": "9999명",
    "reserve_filled": "0명",
-   "transfer_ok": "아니오",
+   "transfer_ok": "예",
    "work_hours": "09:00 ~ 18:00",
+   "note": "자격 요건\n컴퓨터 공학, 전산학 또는 관련 분야 석사·박사 졸업 예정자\nAI 및 머신러닝 관련 프로젝트 경험\n문제 해결 능력 및 창의적인 사고\n우대사항\n비디오 생성·편집, 프레임 보간, tracking, correspondence 관련 연구 경험\n디퓨전 등 생성 모델의 파인튜닝 및 조건 제어 연구 경험\n비실사(non-photorealistic) 이미지·영상 도메인 연구 경험\n데이터셋 구축 및 평가 지표 설계 경험\n논문 작성 및 발표 경험\n팀 협업 및 커뮤니케이션 능력",
    "field": [],
    "keywords": [
     "AI",
+    "머신러닝",
     "데이터"
    ]
   },
