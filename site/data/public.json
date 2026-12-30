@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T02:19:15+09:00",
+ "generated_at": "2026-12-31T04:38:46+09:00",
  "status": "ok",
  "jobs": [
   {
@@ -156,40 +156,6 @@
    "snippet": "따른 비위면직자에 해당하지 않는 자 ㅇ 해외여행에 결격사유가 없는 자로 남자의 경우 병역필 또는 면제자 - 전문연구요원 지원 가능 공고인 경우, 전직자에 한해 지원 가능 ㅇ 응시서류접수 마감일 기준 지원자격 충족자 (공통) 취업지원 대상자, 장애인, 여성과학기술인 [전형절차] ㅇ 1단계 (서류전형"
   },
   {
-   "id": "308084",
-   "company": "국립암센터",
-   "title": "국립암센터 사업본부 정규직 연구직 채용공고",
-   "url": "https://ncc.recruiter.co.kr/career/jobs/137371",
-   "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308084",
-   "location": "경기",
-   "job_type": "정규직",
-   "education": "대졸(4년),석사,박사",
-   "experience": "신입+경력",
-   "duty": "보건.의료,연구",
-   "posted": "2026-12-15",
-   "deadline": "2026-12-30",
-   "mil": false,
-   "lab": "국립암센터",
-   "snippet": ""
-  },
-  {
-   "id": "308082",
-   "company": "국립암센터",
-   "title": "국립암센터 연구소 정규직 연구직 채용공고",
-   "url": "https://ncc.recruiter.co.kr/career/jobs/137366",
-   "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308082",
-   "location": "경기",
-   "job_type": "정규직",
-   "education": "대졸(4년),석사,박사",
-   "experience": "신입+경력",
-   "duty": "보건.의료,연구",
-   "posted": "2026-12-15",
-   "deadline": "2026-12-30",
-   "mil": false,
-   "lab": "국립암센터",
-   "snippet": ""
-  },
-  {
    "id": "300963",
    "company": "부산대학교병원",
    "title": "의생명융합연구원 연구교수(의료정보관리 분야) 공개채용 모집 공고",
@@ -238,6 +204,23 @@
    "deadline": "2027-01-04",
    "mil": false,
    "lab": "충남대학교병원의생명연구원",
+   "snippet": ""
+  },
+  {
+   "id": "308527",
+   "company": "한국국방연구원",
+   "title": "한국국방연구원 2027년도 정기 1차 채용공고",
+   "url": "https://kida.brms.kr/",
+   "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308527",
+   "location": "서울,충남",
+   "job_type": "정규직,무기계약직,비정규직,청년인턴(체험형)",
+   "education": "학력무관,대졸(4년),석사,박사",
+   "experience": "신입+경력",
+   "duty": "경영.회계.사무,교육.자연.사회과학,법률.경찰.소방.교도.국방,기계,재료,정보통신,연구",
+   "posted": "2026-12-30",
+   "deadline": "2027-01-15",
+   "mil": false,
+   "lab": "한국국방연구원",
    "snippet": ""
   },
   {
@@ -292,5 +275,5 @@
    "snippet": ""
   }
  ],
- "scanned": 465
+ "scanned": 482
 }

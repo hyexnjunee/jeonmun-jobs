@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T02:19:05+09:00",
+ "generated_at": "2026-12-31T04:38:17+09:00",
  "source": "병무청 병역일터 채용공고 (공공데이터포털 오픈API)",
  "count": 49,
  "jobs": [
@@ -424,7 +424,7 @@
    "deadline": "2026-12-31",
    "always_open": false,
    "posted": "2026-12-14",
-   "updated": "2026-12-14",
+   "updated": "2026-12-30",
    "homepage": "https://www.ai-biz.net",
    "url": "https://work.mma.go.kr/caisBYIS/search/cygonggogeomsaekView.do?cygonggo_no=2000001577101",
    "first_seen": "2026-12-14",
@@ -474,7 +474,7 @@
    "deadline": "2026-12-31",
    "always_open": false,
    "posted": "2026-12-14",
-   "updated": "2026-12-14",
+   "updated": "2026-12-30",
    "homepage": "https://www.ai-biz.net",
    "url": "https://work.mma.go.kr/caisBYIS/search/cygonggogeomsaekView.do?cygonggo_no=2000001577100",
    "first_seen": "2026-12-14",
