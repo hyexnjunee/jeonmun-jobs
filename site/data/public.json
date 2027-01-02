@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T15:32:00+09:00",
+ "generated_at": "2027-01-03T01:20:23+09:00",
  "status": "ok",
  "jobs": [
   {
@@ -173,40 +173,6 @@
    "snippet": "[대전] 2027년 계약직(전문연구요원 병역미필자) 공개채용 공고(상시) 분야별 응시자격 첨부파일 참고 「국가유공자 등 예우 및 지원에 관한 법률」 등 보훈관계법률에 의한 취업지원 대상자 및 「장애인복지법」에 의한 장"
   },
   {
-   "id": "300963",
-   "company": "부산대학교병원",
-   "title": "의생명융합연구원 연구교수(의료정보관리 분야) 공개채용 모집 공고",
-   "url": "https://pnuyh.recruiter.co.kr/career/jobs/113849",
-   "alio_url": "https://job.alio.go.kr/recruitview.do?idx=300963",
-   "location": "경남",
-   "job_type": "비정규직",
-   "education": "박사",
-   "experience": "신입+경력",
-   "duty": "연구",
-   "posted": "2026-05-27",
-   "deadline": "2026-12-31",
-   "mil": false,
-   "lab": "부산대학교병원 의생명연구원",
-   "snippet": ""
-  },
-  {
-   "id": "300443",
-   "company": "부산대학교병원",
-   "title": "의생명융합연구원 연구교수(의료정보관리, 첨단재생의료연구 분야) 공개채용 모집 공고",
-   "url": "https://pnuyh.recruiter.co.kr/career/jobs/100728",
-   "alio_url": "https://job.alio.go.kr/recruitview.do?idx=300443",
-   "location": "경남",
-   "job_type": "비정규직",
-   "education": "박사",
-   "experience": "신입+경력",
-   "duty": "연구",
-   "posted": "2026-03-03",
-   "deadline": "2026-12-31",
-   "mil": false,
-   "lab": "부산대학교병원 의생명연구원",
-   "snippet": ""
-  },
-  {
    "id": "308202",
    "company": "충남대학교병원",
    "title": "[세종] 세종충남대학교병원 전문계약직 연구교수(B) 모집공고",
@@ -292,5 +258,5 @@
    "snippet": ""
   }
  ],
- "scanned": 519
+ "scanned": 379
 }
